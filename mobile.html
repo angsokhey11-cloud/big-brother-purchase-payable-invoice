@@ -34,7 +34,7 @@ async function permission(){
 }
 try{
   const access=await permission();
-  const response=await fetch('index.html?v=20260915-2',{cache:'no-store'});
+  const response=await fetch('index.html?v=20260915-2',{cache:'default'});
   if(!response.ok)throw new Error('Could not load Payable Invoice source.');
   let html=await response.text();
   html=html.replaceAll('bb_purchase_history_bundle','bb_purchase_payable_mobile_bundle');
