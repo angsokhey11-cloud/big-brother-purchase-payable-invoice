@@ -34,7 +34,7 @@ async function permission(){
 }
 try{
   const access=await permission();
-  const response=await fetch('index.html?v=20261221-fx1',{cache:'default'});
+  const response=await fetch('index.html?v=20261221-purchase-ui2',{cache:'default'});
   if(!response.ok)throw new Error('Could not load Payable Invoice source.');
   let html=await response.text();
   html=html.replaceAll('bb_purchase_history_bundle','bb_purchase_payable_mobile_bundle');
@@ -44,11 +44,11 @@ try{
   html=html.replaceAll('bb_purchase_save_batch_payment','bb_purchase_payable_mobile_save_batch_payment');
   const headClose=html.toLowerCase().indexOf('</head>');
   if(headClose<0)throw new Error('Payable Invoice source is missing </head>.');
-  const headAdd='<link rel="stylesheet" href="mobile-payable.css?v=20260915-2">\n<script>window.BB_PAYABLE_MOBILE_CAN_EDIT='+JSON.stringify(access.canEdit)+';<\/script>';
+  const headAdd='<script>window.BB_PAYABLE_MOBILE_CAN_EDIT='+JSON.stringify(access.canEdit)+';<\/script>';
   html=html.slice(0,headClose)+headAdd+'\n'+html.slice(headClose);
   const bodyClose=html.toLowerCase().lastIndexOf('</body>');
   if(bodyClose<0)throw new Error('Payable Invoice source is missing </body>.');
-  html=html.slice(0,bodyClose)+'<script src="mobile-payable.js?v=20260915-2"><\/script>\n'+html.slice(bodyClose);
+  
   html=html.replace('<title>BIG BROTHER — Purchase Payable Supabase DEV</title>','<title>BIG BROTHER — Payable Invoice Mobile</title>');
   document.open();document.write(html);document.close();
 }catch(error){
